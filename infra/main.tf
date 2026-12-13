@@ -44,6 +44,7 @@ module "keyvault" {
   location            = var.location
   resource_group_name = azurerm_resource_group.this.name
   tags                = local.tags
+  secrets_officer_ids = var.key_vault_secrets_officer_ids
 }
 
 resource "random_password" "gotify_admin" {
