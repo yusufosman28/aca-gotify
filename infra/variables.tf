@@ -26,3 +26,15 @@ variable "key_vault_secrets_officer_ids" {
     pipeline = "3ade1e09-349f-4bf9-b7f7-a6841151ac97"
   }
 }
+
+variable "cloudflare_zone_id" {
+  description = "Cloudflare zone ID for yusufaosman.com"
+  type        = string
+  default     = "3fec2697dfb72d134e50753ee6683b6f"
+}
+
+variable "custom_domain" {
+  description = "Custom domain for the app"
+  type        = string
+  default     = "avanade.yusufaosman.com"
+}

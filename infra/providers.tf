@@ -10,6 +10,10 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.6"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.0"
+    }
   }
 }
 
@@ -18,3 +22,5 @@ provider "azurerm" {
   storage_use_azuread             = true
   resource_provider_registrations = "none"
 }
+
+provider "cloudflare" {}
