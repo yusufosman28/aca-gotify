@@ -23,8 +23,12 @@ resource "azurerm_container_app_custom_domain" "app" {
     ignore_changes = [certificate_binding_type, container_app_environment_certificate_id]
   }
 
+  depends_on = [time_sleep.wait_for_dns]
+}
+resource "time_sleep" "wait_for_dns" {
   depends_on = [
     cloudflare_dns_record.app_cname,
-    cloudflare_dns_record.app_verification,
+    cloudflare_dns_record.app_verification
   ]
+  create_duration = "60s"
 }
