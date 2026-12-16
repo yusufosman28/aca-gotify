@@ -34,7 +34,7 @@
 
 This project runs **Gotify**, a self-hosted push-notification server written in Go, on **Azure Container Apps**. The whole platform is built from code: **modular Terraform** with remote state, three **GitHub Actions** pipelines that log in to Azure with **OIDC**, **Key Vault** and a **user-assigned managed identity** for secrets, and a custom domain with **HTTPS** managed through **Cloudflare** in the same Terraform.
 
-Traffic flows from **Cloudflare DNS** to the **Container Apps ingress**, which presents an **Azure managed certificate**, terminates TLS and forwards to the container on port **8080**. The container runs inside its **own VNet**, in a subnet delegated to Container Apps, and its logs go to **Log Analytics**. It is a rebuild of my CoderCo ECS capstone (same app, delivered on AWS) so the two platforms can be compared directly. The aim is a production-style setup: every resource in code, every change through a pipeline, and no stored passwords.
+Traffic flows from **Cloudflare DNS** to the **Container Apps ingress**, which presents an **Azure managed certificate**, terminates TLS and forwards to the container on port **8080**. The container runs inside its **own VNet**, in a subnet delegated to Container Apps, and its logs go to **Log Analytics**. It is my CoderCo capstone, built against a brief on the platform of my choice. The aim is a production-style setup: every resource in code, every change through a pipeline, and no stored passwords.
 
 > Gotify is an open-source project by the Gotify team: [gotify/server](https://github.com/gotify/server).
 
